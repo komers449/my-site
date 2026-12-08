@@ -1,0 +1,1196 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Иван Иванов — Веб-разработчик</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Создаю современные сайты, Telegram-ботов и парсеры. Автоматизирую бизнес и помогаю проектам расти.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+           1. БАЗОВЫЕ НАСТРОЙКИ
+        ========================= */
+
+        :root {
+            --primary: #2457e6;
+            --primary-dark: #1944c4;
+            --bg: #f8faff;
+            --white: #ffffff;
+            --text: #182238;
+            --muted: #69758b;
+            --border: #e8edf5;
+            --shadow: 0 15px 40px rgba(30, 60, 120, 0.07);
+            --radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 50px;
+        }
+
+        /* =========================
+           2. КНОПКИ
+        ========================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 28px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 20px rgba(36, 87, 230, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(36, 87, 230, 0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           3. ШАПКА САЙТА
+        ========================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(248, 250, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(232, 237, 245, 0.8);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* =========================
+           4. HERO SECTION
+        ========================= */
+
+        .hero {
+            padding: 100px 0 120px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: #eaf0ff;
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #20c997;
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(32, 201, 151, 0.12);
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5.5vw, 68px);
+            line-height: 1.15;
+            letter-spacing: -3px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* Иллюстрация справа */
+
+        .hero-visual {
+            min-height: 370px;
+            background: linear-gradient(135deg, #e6edff, #f3f6ff);
+            border-radius: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: var(--primary);
+            opacity: 0.1;
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+
+        .code-card {
+            width: 80%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 25px 60px rgba(40, 70, 150, 0.15);
+            position: relative;
+            transform: rotate(-3deg);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 25px;
+        }
+
+        .code-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff6b6b;
+        }
+
+        .code-dots span:nth-child(2) {
+            background: #ffd166;
+        }
+
+        .code-dots span:nth-child(3) {
+            background: #06d6a0;
+        }
+
+        .code-line {
+            height: 10px;
+            background: #e8edf8;
+            border-radius: 10px;
+            margin-bottom: 13px;
+        }
+
+        .code-line.blue {
+            background: #c9d8ff;
+            width: 75%;
+        }
+
+        .code-line.short {
+            width: 45%;
+        }
+
+        .code-line.medium {
+            width: 60%;
+        }
+
+        .code-tag {
+            margin-top: 25px;
+            padding: 12px;
+            background: #eef3ff;
+            border-radius: 10px;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-12px) rotate(-1deg); }
+        }
+
+        /* =========================
+           5. ОБО МНЕ
+        ========================= */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-label {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .about-text {
+            font-size: 17px;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 35px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           6. УСЛУГИ
+        ========================= */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            padding: 35px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: 0.35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(30, 60, 120, 0.12);
+            border-color: #cbd8ff;
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf2ff;
+            color: var(--primary);
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* =========================
+           7. ПОРТФОЛИО
+           ========================= */
+
+        .portfolio {
+            background: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.35s ease;
+            background: white;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-preview {
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: 800;
+            color: var(--primary);
+            background: linear-gradient(135deg, #e8efff, #f7f9ff);
+        }
+
+        .project-card:nth-child(2) .project-preview {
+            background: linear-gradient(135deg, #e1f8f1, #f3fffb);
+            color: #159b75;
+        }
+
+        .project-card:nth-child(3) .project-preview {
+            background: linear-gradient(135deg, #fff0e5, #fff9f3);
+            color: #e68a40;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 12px;
+            background: #edf2ff;
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           8. КОНТАКТЫ И ФУТЕР
+           ========================= */
+
+        .contact-box {
+            padding: 70px;
+            border-radius: 35px;
+            background: linear-gradient(135deg, #2457e6, #183db5);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            color: rgba(255,255,255,0.8);
+            max-width: 550px;
+            margin: 0 auto 30px;
+        }
+
+        .contact-box .btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        .contact-box .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-copy {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* =========================
+           9. АНИМАЦИЯ ПОЯВЛЕНИЯ
+           ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           10. АДАПТИВНОСТЬ
+           ========================= */
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-visual {
+                min-height: 300px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-box {
+                padding: 50px 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 70px 0;
+            }
+
+            .hero {
+                padding: 70px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-text {
+                font-size: 16px;
+            }
+
+            .hero-visual {
+                min-height: 260px;
+                border-radius: 25px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                padding: 25px 5%;
+                background: white;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                gap: 25px;
+            }
+
+            .stat strong {
+                font-size: 25px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                gap: 20px;
+            }
+
+            .contact-box {
+                padding: 45px 20px;
+                border-radius: 25px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        /* Уважение настройки пользователя
+           по отключению анимаций */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         ШАПКА
+    ========================= -->
+
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                Ivan<span>.</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#about">Обо мне</a>
+                <a href="#services">Услуги</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+
+            <!-- Кнопка мобильного меню -->
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =========================
+             HERO
+        ========================= -->
+
+        <section class="hero" id="home">
+            <div class="container hero-content">
+
+                <div class="hero-info reveal">
+
+                    <div class="hero-badge">
+                        <span class="status-dot"></span>
+                        Веб-разработчик • Freelance
+                    </div>
+
+                    <h1>
+                        Иван Иванов —<br>
+                        <span>Веб-разработчик</span>
+                    </h1>
+
+                    <p class="hero-text">
+                        Создаю современные сайты, Telegram-ботов
+                        и инструменты автоматизации.
+                        Превращаю идеи в работающие цифровые продукты.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            Связаться со мной →
+                        </a>
+
+                        <a href="#portfolio" class="btn btn-outline">
+                            Мои проекты
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Декоративная иллюстрация без сторонних библиотек -->
+                <div class="hero-visual reveal">
+
+                    <div class="code-card">
+
+                        <div class="code-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="code-line blue"></div>
+                        <div class="code-line medium"></div>
+                        <div class="code-line"></div>
+                        <div class="code-line short"></div>
+                        <div class="code-line blue"></div>
+                        <div class="code-line medium"></div>
+
+                        <div class="code-tag">
+                            &lt; Build your idea /&gt;
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             ОБО МНЕ
+        ========================= -->
+
+        <section class="section about" id="about">
+            <div class="container about-content">
+
+                <div class="reveal">
+                    <div class="about-label">НЕМНОГО ОБО МНЕ</div>
+
+                    <h2 class="section-title">
+                        Разработка<br>
+                        с умом и душой.
+                    </h2>
+                </div>
+
+                <div class="reveal">
+
+                    <p class="about-text">
+                        Я веб-разработчик, который помогает бизнесу и
+                        предпринимателям решать реальные задачи с помощью
+                        технологий. Создаю быстрые, удобные и эстетичные
+                        цифровые продукты, уделяя внимание каждой детали.
+                    </p>
+
+                    <p class="about-text">
+                        Моя цель — не просто написать код, а сделать
+                        инструмент, который будет приносить пользу,
+                        экономить время и помогать вашему бизнесу расти.
+                    </p>
+
+                    <div class="about-stats">
+
+                        <div class="stat">
+                            <strong>3+</strong>
+                            <span>Направления разработки</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>100%</strong>
+                            <span>Индивидуальный подход</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             УСЛУГИ
+        ========================= -->
+
+        <section class="section" id="services">
+            <div class="container">
+
+                <div class="reveal">
+                    <div class="about-label">ЧТО Я ДЕЛАЮ</div>
+
+                    <h2 class="section-title">
+                        Мои услуги
+                    </h2>
+
+                    <p class="section-description">
+                        Помогаю автоматизировать процессы,
+                        запускать проекты и развивать бизнес в интернете.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <!-- Услуга 1 -->
+                    <div class="service-card reveal">
+
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                                <path d="M3 9h18"/>
+                                <path d="M7 6.5h.01M10 6.5h.01"/>
+                            </svg>
+                        </div>
+
+                        <h3>Сайты</h3>
+
+                        <p>
+                            Разработка лендингов, сайтов-визиток
+                            и бизнес-сайтов с адаптивным дизайном,
+                            быстрой загрузкой и удобным интерфейсом.
+                        </p>
+
+                    </div>
+
+                    <!-- Услуга 2 -->
+                    <div class="service-card reveal">
+
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                                8.5 8.5 0 0 1-7.6 4.7
+                                8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+                                a8.4 8.4 0 0 1-.9-3.8
+                                8.5 8.5 0 0 1 4.7-7.6
+                                8.4 8.4 0 0 1 3.8-.9h.5
+                                a8.5 8.5 0 0 1 8 8z"/>
+                            </svg>
+                        </div>
+
+                        <h3>Telegram-боты</h3>
+
+                        <p>
+                            Создание ботов для продаж, поддержки,
+                            уведомлений, обработки заявок
+                            и автоматизации рутинных задач.
+                        </p>
+
+                    </div>
+
+                    <!-- Услуга 3 -->
+                    <div class="service-card reveal">
+
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m20 20-4-4"/>
+                                <path d="M8 11h6M11 8v6"/>
+                            </svg>
+                        </div>
+
+                        <h3>Парсеры</h3>
+
+                        <p>
+                            Сбор и обработка данных с сайтов,
+                            автоматический мониторинг цен,
+                            товаров и другой нужной информации.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             ПОРТФОЛИО
+        ========================= -->
+
+        <section class="section portfolio" id="portfolio">
+            <div class="container">
+
+                <div class="reveal">
+                    <div class="about-label">МОИ РАБОТЫ</div>
+
+                    <h2 class="section-title">
+                        Из идеи в результат
+                    </h2>
+
+                    <p class="section-description">
+                        Несколько примеров проектов.
+                        Здесь можно разместить реальные работы,
+                        скриншоты и ссылки на готовые продукты.
+                    </p>
+                </div>
+
+                <div class="portfolio-grid">
+
+                    <!-- Проект 1 -->
+                    <article class="project-card reveal">
+
+                        <div class="project-preview">
+                            WEB
+                        </div>
+
+                        <div class="project-info">
+                            <h3>Сайт для бизнеса</h3>
+
+                            <p>
+                                Современный лендинг с адаптивным дизайном
+                                и формой обратной связи.
+                            </p>
+
+                            <span class="project-tag">
+                                HTML / CSS / JS
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <!-- Проект 2 -->
+                    <article class="project-card reveal">
+
+                        <div class="project-preview">
+                            BOT
+                        </div>
+
+                        <div class="project-info">
+                            <h3>Telegram-бот</h3>
+
+                            <p>
+                                Автоматизация обработки заявок
+                                и взаимодействия с клиентами.
+                            </p>
+
+                            <span class="project-tag">
+                                Python / Telegram API
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <!-- Проект 3 -->
+                    <article class="project-card reveal">
+
+                        <div class="project-preview">
+                            DATA
+                        </div>
+
+                        <div class="project-info">
+                            <h3>Система сбора данных</h3>
+
+                            <p>
+                                Автоматический сбор, обработка
+                                и структурирование информации.
+                            </p>
+
+                            <span class="project-tag">
+                                Python / Automation
+                            </span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             КОНТАКТЫ
+        ========================= -->
+
+        <section class="section" id="contact">
+            <div class="container">
+
+                <div class="contact-box reveal">
+
+                    <h2>
+                        Есть интересная идея?
+                    </h2>
+
+                    <p>
+                        Расскажите о своей задаче.
+                        Обсудим детали, подберём решение
+                        и превратим вашу идею в готовый проект.
+                    </p>
+
+                    <a href="https://t.me/your_username"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn">
+                        Написать в Telegram →
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================
+         ФУТЕР
+    ========================= -->
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="logo">
+                Ivan<span>.</span>
+            </div>
+
+            <div class="footer-copy">
+                © <span id="year"></span> Иван Иванов.
+                Все права защищены.
+            </div>
+
+            <div class="footer-links">
+
+                <a href="https://t.me/your_username"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Telegram
+                </a>
+
+                <a href="mailto:your@email.com">
+                    Email
+                </a>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        // Автоматическое обновление года в футере
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+
+
+        // Мобильное меню
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+
+            const isOpen = navLinks.classList.toggle('active');
+
+            menuToggle.setAttribute('aria-expanded', isOpen);
+
+            menuToggle.textContent = isOpen ? '✕' : '☰';
+
+        });
+
+
+        // Закрытие меню после клика по ссылке
+        navLinks.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                navLinks.classList.remove('active');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+                menuToggle.textContent = '☰';
+
+            });
+
+        });
+
+
+        // Анимация появления блоков при прокрутке
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+
+        // Подключаем анимацию ко всем элементам с классом reveal
+        document.querySelectorAll('.reveal').forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+    </script>
+
+</body>
+</html>
